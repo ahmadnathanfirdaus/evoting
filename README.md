@@ -108,6 +108,8 @@ npm run build
 ```
 
 7. **Start Development Server**
+
+**Option A: Local Development (Traditional)**
 ```bash
 # Laravel server
 php artisan serve
@@ -115,6 +117,19 @@ php artisan serve
 # Vite development server (in separate terminal)
 npm run dev
 ```
+
+**Option B: Docker Development (Recommended)**
+```bash
+# Quick setup with script
+./deploy-local.sh
+
+# Or manual setup
+docker-compose build
+docker-compose up -d
+docker-compose exec app php artisan migrate:refresh --seed --force
+```
+
+Access the application at: http://localhost:8000
 
 ## ⚙️ Configuration
 
@@ -127,7 +142,9 @@ APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://localhost:8000
 
-# Database
+# Database (SQLite for local)
+DB_CONNECTION=sqlite
+DB_DATABASE=/var/www/html/database/database.sqlite
 DB_CONNECTION=sqlite
 DB_DATABASE=/absolute/path/to/database.sqlite
 
@@ -140,11 +157,11 @@ FILESYSTEM_DISK=local
 Setelah seeding, Anda dapat login dengan:
 
 **Superadmin:**
-- Email: `superadmin@example.com`
+- Email: `superadmin@evoting.com`
 - Password: `password`
 
 **Admin:**
-- Email: `admin@example.com`
+- Email: `admin@evoting.com`
 - Password: `password`
 
 ## 📖 Usage

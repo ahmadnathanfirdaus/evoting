@@ -1,0 +1,26 @@
+services:
+  # Laravel Application (Local Development)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: evoting-local
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/database/database.sqlite
+    volumes:
+      # Mount source code for hot reload
+      - .:/var/www/html
+      - /var/www/html/vendor  # Exclude vendor directory
+      - /var/www/html/node_modules  # Exclude node_modules directory
+    networks:
+      - evoting-network
+
+networks:
+  evoting-network:
+    driver: bridge
